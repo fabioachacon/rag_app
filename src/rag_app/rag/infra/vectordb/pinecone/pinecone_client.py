@@ -1,7 +1,6 @@
 import os
 
 from pinecone import Pinecone, ServerlessSpec
-from langchain_unstructured import UnstructuredLoader
 
 PINECONE_API_KEY = os.getenv("PINECONE_API_KEY")
 
