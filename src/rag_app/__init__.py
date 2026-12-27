@@ -1,8 +1,8 @@
 from dotenv import load_dotenv
 
-from .rag.infra.vectordb.chroma.factory import create_chroma_store
-from .rag.utils.text_splitters import TextSplitters
-from .rag.utils.documen_loader import DocumentLoader
+from .infra.vectordb.chroma.factory import create_chroma_store
+from .utils.text_splitters import TextSplitters
+from .utils.documen_loader import DocumentLoader
 
 load_dotenv()
 
@@ -18,7 +18,6 @@ def main() -> None:
     vector_store = create_chroma_store(COLLECTION_NAME)
     vector_store.add_chunks(document_chunks)
     results = vector_store.query("What is a Darwin Gödel Machine?", n_results=1)
-    print(results)
 
 
 if __name__ == "__main__":
